@@ -55,9 +55,8 @@ for php in $PHPS; do
     fi
 
     "$ENGINE" run --rm -u "$(id -u):$(id -g)" \
-      -e HOME=/tmp -e COMPOSER_HOME=/tmp/composer -e COMPOSER_CACHE_DIR=/cache \
+      -e HOME=/tmp -e COMPOSER_HOME=/tmp/composer -e COMPOSER_CACHE_DIR=/cache -e COMPOSER_NO_SECURITY_BLOCKING=1 \
       -v "$dir:/app" -v "$CACHE:/cache" -w /app "$img" bash -c "
-        composer config policy.advisories.block false &&
         composer require 'laravel/framework:$lv.*' 'orchestra/testbench:${TESTBENCH[$lv]}' --no-interaction --no-update -q &&
         composer update --prefer-dist --no-interaction --no-progress &&
         composer show laravel/framework | grep '^versions' &&
