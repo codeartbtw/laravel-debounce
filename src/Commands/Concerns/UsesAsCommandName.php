@@ -10,6 +10,8 @@ trait UsesAsCommandName
     /** Laravel 13.24+ parents name the command from their $signature, so re-apply the #[AsCommand] name. */
     protected function configure(): void
     {
+        parent::configure();
+
         $attribute = (new ReflectionClass(static::class))->getAttributes(AsCommand::class)[0] ?? null;
 
         if ($attribute) {
