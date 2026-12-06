@@ -4,16 +4,12 @@ namespace Zackaj\LaravelDebounce\Commands;
 
 use Illuminate\Foundation\Console\ConsoleMakeCommand;
 use Symfony\Component\Console\Attribute\AsCommand;
+use Zackaj\LaravelDebounce\Commands\Concerns\UsesAsCommandName;
 
 #[AsCommand(name: 'make:debounce-command')]
 class DebounceConsoleMakeCommand extends ConsoleMakeCommand
 {
-    /**
-     * The console command name.
-     *
-     * @var string
-     */
-    protected $name = 'make:debounce-command';
+    use UsesAsCommandName;
 
     /**
      * The console command description.

@@ -4,16 +4,12 @@ namespace Zackaj\LaravelDebounce\Commands;
 
 use Illuminate\Foundation\Console\JobMakeCommand;
 use Symfony\Component\Console\Attribute\AsCommand;
+use Zackaj\LaravelDebounce\Commands\Concerns\UsesAsCommandName;
 
 #[AsCommand(name: 'make:debounce-job')]
 class DebounceJobMakeCommand extends JobMakeCommand
 {
-    /**
-     * The console command name.
-     *
-     * @var string
-     */
-    protected $name = 'make:debounce-job';
+    use UsesAsCommandName;
 
     /**
      * The console command description.

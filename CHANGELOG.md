@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file, this project adheres to [Semantic Versioning](http://semver.org/).
 
+## Unreleased
+
+### 🐛 Fixes
+* Fix `make:debounce-*` commands breaking `php artisan list` on Laravel 13.24+ by @tm1000 & @zackAJ in https://github.com/zackAJ/laravel-debounce/pull/19
+
+### 🔧 Maintenance
+* Test against PHP 8.5 and 8.6 in CI by @zackAJ in https://github.com/zackAJ/laravel-debounce/pull/19
+
 ## v3.0.1 - 2026-03-30
 
 ### ✨ Features
