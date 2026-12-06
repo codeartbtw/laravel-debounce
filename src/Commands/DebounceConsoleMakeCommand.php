@@ -2,32 +2,14 @@
 
 namespace Zackaj\LaravelDebounce\Commands;
 
-use Illuminate\Filesystem\Filesystem;
 use Illuminate\Foundation\Console\ConsoleMakeCommand;
 use Symfony\Component\Console\Attribute\AsCommand;
+use Zackaj\LaravelDebounce\Commands\Concerns\UsesAsCommandName;
 
 #[AsCommand(name: 'make:debounce-command')]
 class DebounceConsoleMakeCommand extends ConsoleMakeCommand
 {
-    /**
-     * The console command name.
-     *
-     * @var string
-     */
-    protected $name = 'make:debounce-command';
-
-    /**
-     * Create a new command instance.
-     *
-     * Laravel 12+ parent commands define a `$signature` which takes precedence over
-     * `$name`, so the name must be set explicitly after construction.
-     */
-    public function __construct(Filesystem $files)
-    {
-        parent::__construct($files);
-
-        $this->setName('make:debounce-command');
-    }
+    use UsesAsCommandName;
 
     /**
      * The console command description.
